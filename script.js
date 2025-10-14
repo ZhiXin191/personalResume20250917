@@ -18,7 +18,7 @@ createApp({
         const personalInfo = reactive({
             name: '张大帅',
             title: '算法工程师',
-            school: '北京航天航空大学',
+            school: '北京航空航天大学',
             location: '北京市',
             email: 'zds@example.com',
             phone: '+86 136-5279-5659'
