@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张三</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <div class="resume-container">
+            <!-- 头部区域 -->
+            <header class="header" :class="{ 'animate': isLoaded }">
+                <div class="avatar-container" @mouseenter="avatarHover = true" @mouseleave="avatarHover = false">
+                    <div class="avatar" :class="{ 'hover': avatarHover }">
+                        <img src="2025-10-14_183625_989.jpg" alt="头像">
+                        <div class="avatar-overlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="basic-info">
+                    <h1 class="name">{{ personalInfo.name }}</h1>
+                    <p class="title">{{ personalInfo.title }}</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>{{ personalInfo.school }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>{{ personalInfo.location }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>{{ personalInfo.email }}</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>{{ personalInfo.phone }}</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 主要内容区域 -->
+            <main class="main-content">
+                <!-- 技能展示 -->
+                <section class="section skills-section" :class="{ 'animate': skillsVisible }">
+                    <h2 class="section-title">
+                        <i class="fas fa-code"></i>
+                        掌握技能
+                    </h2>
+                    <div class="skills-grid">
+                        <div 
+                            v-for="(skill, index) in skills" 
+                            :key="skill.name"
+                            class="skill-item"
+                            :style="{ animationDelay: index * 0.1 + 's' }"
+                            @mouseenter="skill.hover = true"
+                            @mouseleave="skill.hover = false"
+                        >
+                            <div class="skill-icon" :class="{ 'hover': skill.hover }">
+                                <i :class="skill.icon"></i>
+                            </div>
+                            <h3>{{ skill.name }}</h3>
+                            <div class="skill-progress">
+                                <div 
+                                    class="progress-bar" 
+                                    :style="{ width: skill.level + '%' }"
+                                    :class="{ 'animate': skillsVisible }"
+                                ></div>
+                            </div>
+                            <span class="skill-level">{{ skill.level }}%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 兴趣爱好 -->
+                <section class="section hobbies-section" :class="{ 'animate': hobbiesVisible }">
+                    <h2 class="section-title">
+                        <i class="fas fa-heart"></i>
+                        兴趣爱好
+                    </h2>
+                    <div class="hobbies-grid">
+                        <div 
+                            v-for="(hobby, index) in hobbies" 
+                            :key="hobby.name"
+                            class="hobby-item"
+                            :style="{ animationDelay: index * 0.15 + 's' }"
+                            @click="selectHobby(hobby)"
+                            :class="{ 'active': selectedHobby === hobby }"
+                        >
+                            <div class="hobby-icon">
+                                <i :class="hobby.icon"></i>
+                            </div>
+                            <h3>{{ hobby.name }}</h3>
+                            <p>{{ hobby.description }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 未来期望 -->
+                <section class="section expectations-section" :class="{ 'animate': expectationsVisible }">
+                    <h2 class="section-title">
+                        <i class="fas fa-rocket"></i>
+                        未来期望
+                    </h2>
+                    <div class="expectations-content">
+                        <div class="expectation-card" v-for="(expectation, index) in expectations" :key="index">
+                            <div class="card-header">
+                                <i :class="expectation.icon"></i>
+                                <h3>{{ expectation.title }}</h3>
+                            </div>
+                            <p>{{ expectation.content }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 个人特质 -->
+                <section class="section traits-section" :class="{ 'animate': traitsVisible }">
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i>
+                        个人特质
+                    </h2>
+                    <div class="traits-container">
+                        <div 
+                            v-for="(trait, index) in traits" 
+                            :key="trait"
+                            class="trait-tag"
+                            :style="{ animationDelay: index * 0.1 + 's' }"
+                            @click="animateTrait(index)"
+                            :class="{ 'animate-pulse': animatingTraits.includes(index) }"
+                        >
+                            {{ trait }}
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- 浮动操作按钮 -->
+            <div class="floating-actions">
+                <button class="fab" @click="scrollToTop" :class="{ 'show': showScrollTop }">
+                    <i class="fas fa-arrow-up"></i>
+                </button>
+                <button class="fab theme-toggle" @click="toggleTheme">
+                    <i :class="isDarkTheme ? 'fas fa-sun' : 'fas fa-moon'"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
